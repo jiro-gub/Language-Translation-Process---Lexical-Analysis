@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Lexical Analysis Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Interactive Lexical Analysis Simulator</h1>
+            <p class="subtitle">Programming Languages | Compiler Phase 1 — Tokenization</p>
+            <p class="description">Enter source code and observe how lexical analysis converts raw code into tokens.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Educational Panel -->
+        <section id="educational-panel" class="card">
+            <h2>Educational Guide</h2>
+            <div class="grid">
+                <div class="edu-card">
+                    <h3>1. What is Lexical Analysis?</h3>
+                    <p>Lexical Analysis converts source code into meaningful tokens before parsing.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>2. What is a Token?</h3>
+                    <p>Tokens are categorized symbols such as keywords, identifiers, operators, and numbers.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>3. Why Tokenization Matters</h3>
+                    <p>Tokenization prepares source code for syntax and semantic analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section -->
+        <section id="input-section" class="card">
+            <div class="input-header">
+                <h2>Source Code Input</h2>
+                <div class="controls">
+                    <button id="btn-load-sample" class="btn btn-secondary">Load Sample</button>
+                    <button id="btn-clear" class="btn btn-danger">Clear</button>
+                </div>
+            </div>
+            <div class="code-editor">
+                <div id="line-numbers" class="line-numbers">1</div>
+                <textarea id="code-input" placeholder="x = 5&#10;y = 10&#10;result = x + y&#10;print(result)" spellcheck="false"></textarea>
+            </div>
+            <div class="main-controls">
+                <button id="btn-analyze" class="btn btn-primary">Analyze Code</button>
+                <button id="btn-next-token" class="btn btn-info">Next Token</button>
+                <button id="btn-export-csv" class="btn btn-success">Export CSV</button>
+            </div>
+        </section>
+
+        <!-- Step-by-step Info -->
+        <section id="step-info" class="card hidden">
+            <h3>Current Token Info</h3>
+            <div id="current-token-display">
+                <p><strong>Lexeme:</strong> <span id="info-lexeme">-</span></p>
+                <p><strong>Type:</strong> <span id="info-type">-</span></p>
+                <p><strong>Position:</strong> Line <span id="info-line">-</span>, Col <span id="info-col">-</span></p>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="stats-section" class="card">
+            <h3>Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-item">Keywords: <span id="stat-keywords">0</span></div>
+                <div class="stat-item">Identifiers: <span id="stat-identifiers">0</span></div>
+                <div class="stat-item">Numbers: <span id="stat-numbers">0</span></div>
+                <div class="stat-item">Operators: <span id="stat-operators">0</span></div>
+                <div class="stat-item">Strings: <span id="stat-strings">0</span></div>
+                <div class="stat-item">Errors: <span id="stat-errors">0</span></div>
+                <div class="stat-item total">Total Tokens: <span id="stat-total">0</span></div>
+            </div>
+        </section>
+
+        <!-- Error Panel -->
+        <section id="error-panel" class="card hidden">
+            <h3 class="error-title">Lexical Errors</h3>
+            <div id="error-list"></div>
+        </section>
+
+        <!-- Token Visualization -->
+        <section id="visualization-section" class="card">
+            <h3>Token Visualization</h3>
+            <div id="token-visualization" class="token-container">
+                <!-- Token cards will appear here -->
+            </div>
+        </section>
+
+        <!-- Token Table Section -->
+        <section id="table-section" class="card">
+            <div class="table-header">
+                <h3>Token Table</h3>
+                <div class="search-box">
+                    <input type="text" id="token-search" placeholder="Filter tokens (type or lexeme)...">
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="token-table">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)">Lexeme</th>
+                            <th onclick="sortTable(1)">Token Type</th>
+                            <th onclick="sortTable(2)">Line Number</th>
+                            <th onclick="sortTable(3)">Column Number</th>
+                        </tr>
+                    </thead>
+                    <tbody id="token-table-body">
+                        <!-- Table rows will appear here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Interactive Lexical Analysis Simulator - Educational Tool</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
